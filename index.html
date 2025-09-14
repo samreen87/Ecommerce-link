@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice E-commerce Website</title>
+
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5T2JB7KG');</script>
+<!-- End Google Tag Manager -->
+  
+  <style>
+    body { font-family: Arial; margin:0; padding:0; }
+    header { background: #222; color: white; padding: 20px; text-align: center; }
+    section { padding: 30px; border-bottom: 1px solid #ccc; min-height: 400px; }
+    h2 { margin-top: 0; }
+    .product { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+    .product button { margin-right: 10px; padding: 5px 10px; cursor: pointer; }
+    #cart { position: fixed; right: 10px; top: 80px; width: 200px; border:1px solid #ccc; padding:10px; background:#f9f9f9; }
+  </style>
+</head>
+<body>
+
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5T2JB7KG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  
+<header>
+  <h1>Practice E-commerce Website</h1>
+</header>
+
+<section id="products-section">
+  <h2>Products</h2>
+
+  <div class="product" data-name="Shoes">
+    <strong>Shoes</strong><br>
+    <button class="add-cart">Add to Cart</button>
+    <button class="purchase">Purchase</button>
+  </div>
+
+  <div class="product" data-name="T-Shirt">
+    <strong>T-Shirt</strong><br>
+    <button class="add-cart">Add to Cart</button>
+    <button class="purchase">Purchase</button>
+  </div>
+
+  <div class="product" data-name="Watch">
+    <strong>Watch</strong><br>
+    <button class="add-cart">Add to Cart</button>
+    <button class="purchase">Purchase</button>
+  </div>
+
+  <div class="product" data-name="Bag">
+    <strong>Bag</strong><br>
+    <button class="add-cart">Add to Cart</button>
+    <button class="purchase">Purchase</button>
+  </div>
+
+  <div class="product" data-name="Cap">
+    <strong>Cap</strong><br>
+    <button class="add-cart">Add to Cart</button>
+    <button class="purchase">Purchase</button>
+  </div>
+</section>
+
+<div id="cart">
+  <h3>Cart</h3>
+  <ul id="cart-items"></ul>
+</div>
+
+<script>
+  const cart = [];
+  const cartItems = document.getElementById('cart-items');
+  const addButtons = document.querySelectorAll('.add-cart');
+  const purchaseButtons = document.querySelectorAll('.purchase');
+
+  addButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const product = btn.parentElement.dataset.name;
+      cart.push(product);
+
+      // Update cart display
+      cartItems.innerHTML = '';
+      cart.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        cartItems.appendChild(li);
+      });
+
+      // GTM/GA4 event
+      dataLayer.push({
+        'event': 'add_to_cart',
+        'product_name': product
+      });
+      console.log(`Event: add_to_cart | Product: ${product}`);
+    });
+  });
+
+  purchaseButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const product = btn.parentElement.dataset.name;
+      dataLayer.push({
+        'event': 'purchase',
+        'product_name': product
+      });
+      console.log(`Event: purchase | Product: ${product}`);
+      alert(`Purchase successful for ${product}!`);
+    });
+  });
+
+  // Scroll tracking for GA4
+  window.addEventListener('scroll', () => {
+    dataLayer.push({
+      'event': 'scroll',
+      'scroll_y': window.scrollY
+    });
+    console.log('Event: scroll | Y-offset: ' + window.scrollY);
+  });
+</script>
+
+</body>
+</html>
